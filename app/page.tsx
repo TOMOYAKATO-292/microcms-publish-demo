@@ -2,7 +2,8 @@ import Link from "next/link";
 import { formatTime, getNewsList } from "@/lib/microcms";
 
 export default async function Home() {
-  const [latest] = await getNewsList(1);
+  const { contents, fetchedAt } = await getNewsList(1);
+  const latest = contents[0];
 
   return (
     <main>
@@ -20,7 +21,7 @@ export default async function Home() {
       <p>
         <Link href="/news">お知らせ一覧</Link>
       </p>
-      <p className="built">このページを作った時刻: {formatTime(new Date())}</p>
+      <p className="built">microCMSから取得した時刻: {formatTime(fetchedAt)}</p>
     </main>
   );
 }
